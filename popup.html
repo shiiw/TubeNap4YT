@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>TubeNap4YT</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #161616;
+      --surface: #222222;
+      --border: #333333;
+      --text: #f1f1f1;
+      --muted: #a8a8a8;
+      --accent: #cc2222;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f4f4;
+        --border: #dcdcdc;
+        --text: #111111;
+        --muted: #606060;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      width: 270px;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .label {
+      font-weight: 500;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.15s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .unit {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .status {
+      min-height: 16px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <h1>TubeNap4YT</h1>
+
+  <div class="row">
+    <span class="label">自動アンロード</span>
+    <label class="switch">
+      <input type="checkbox" id="enabled-toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="field">
+    <div class="field-header">
+      <label class="label" for="delay-input">一時停止後の待機時間</label>
+      <span class="unit">0.5〜120 分</span>
+    </div>
+    <input type="number" id="delay-input" min="0.5" max="120" step="0.5" value="3">
+    <div class="presets">
+      <button type="button" class="preset-btn" data-minutes="1">1分</button>
+      <button type="button" class="preset-btn" data-minutes="3">3分</button>
+      <button type="button" class="preset-btn" data-minutes="5">5分</button>
+      <button type="button" class="preset-btn" data-minutes="10">10分</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

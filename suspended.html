@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube - アンロード済み</title>
+  <link rel="icon" href="icons/icon16.png">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0f0f0f;
+      --card: #1b1b1b;
+      --border: #2c2c2c;
+      --text: #f1f1f1;
+      --muted: #aaaaaa;
+      --accent: #cc2222;
+      --accent-hover: #e02b2b;
+      --sub-bg: #272727;
+      --sub-hover: #353535;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f6f6;
+        --card: #ffffff;
+        --border: #e2e2e2;
+        --text: #111111;
+        --muted: #606060;
+        --sub-bg: #eeeeee;
+        --sub-hover: #e2e2e2;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      cursor: default;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--sub-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .hint {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--sub-bg);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sub-hover);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="badge">一時停止のためアンロード済み</div>
+    <h1 id="video-title">YouTube</h1>
+    <p class="hint">画面をクリックするか、下のボタンで元の動画に戻ります。</p>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="restore-btn">元の動画に戻る</button>
+      <button type="button" class="btn-secondary hidden" id="resume-time-btn"></button>
+    </div>
+  </main>
+  <script src="suspended.js"></script>
+</body>
+</html>
