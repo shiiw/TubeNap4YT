@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>TubeNap4YT</title>
@@ -98,7 +98,7 @@
     }
 
     .field {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .field-header {
@@ -113,14 +113,23 @@
       font-size: 12px;
     }
 
-    input[type="number"] {
+    input[type="number"],
+    select {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
       color: var(--text);
+      font-size: 13px;
+    }
+
+    input[type="number"] {
       font-size: 14px;
+    }
+
+    select {
+      cursor: pointer;
     }
 
     .presets {
@@ -148,7 +157,7 @@
 
     .status {
       min-height: 16px;
-      margin-top: 10px;
+      margin-top: 6px;
       font-size: 11px;
       color: var(--muted);
       text-align: right;
@@ -159,7 +168,7 @@
   <h1>TubeNap4YT</h1>
 
   <div class="row">
-    <span class="label">自動アンロード</span>
+    <span class="label" id="auto-unload-label">Auto unload</span>
     <label class="switch">
       <input type="checkbox" id="enabled-toggle">
       <span class="slider"></span>
@@ -168,19 +177,31 @@
 
   <div class="field">
     <div class="field-header">
-      <label class="label" for="delay-input">一時停止後の待機時間</label>
-      <span class="unit">0.5〜120 分</span>
+      <label class="label" for="delay-input" id="delay-label">Delay after pause</label>
+      <span class="unit" id="delay-unit">0.5–120 min</span>
     </div>
     <input type="number" id="delay-input" min="0.5" max="120" step="0.5" value="3">
     <div class="presets">
-      <button type="button" class="preset-btn" data-minutes="1">1分</button>
-      <button type="button" class="preset-btn" data-minutes="3">3分</button>
-      <button type="button" class="preset-btn" data-minutes="5">5分</button>
-      <button type="button" class="preset-btn" data-minutes="10">10分</button>
+      <button type="button" class="preset-btn" data-minutes="1">1m</button>
+      <button type="button" class="preset-btn" data-minutes="3">3m</button>
+      <button type="button" class="preset-btn" data-minutes="5">5m</button>
+      <button type="button" class="preset-btn" data-minutes="10">10m</button>
     </div>
   </div>
 
+  <div class="field">
+    <div class="field-header">
+      <label class="label" for="language-select" id="language-label">Language</label>
+    </div>
+    <select id="language-select">
+      <option value="auto" id="lang-opt-auto">Auto (Browser)</option>
+      <option value="ja" id="lang-opt-ja">日本語</option>
+      <option value="en" id="lang-opt-en">English</option>
+    </select>
+  </div>
+
   <div class="status" id="status"></div>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

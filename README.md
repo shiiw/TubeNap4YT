@@ -24,7 +24,7 @@ Because it navigates the tab to a local standby page rather than relying solely 
 - Click anywhere on the suspended screen (or press `Enter` / `Space`) to return to the video:
   - **Return to video** opens the video without the `t` parameter so YouTube can resume from your latest synced watch position (e.g., after watching further on mobile).
   - **Resume from paused time (MM:SS)** opens the video at the exact timestamp where it was paused on PC.
-- Click the extension icon in the toolbar to toggle auto-unload on/off or adjust the delay (`0.5`–`120` minutes).
+- Click the extension icon in the toolbar to toggle auto-unload on/off, adjust the delay (`0.5`–`120` minutes), or switch the UI language (`Auto` / `日本語` / `English`).
 
 ### Lightweight & Low-Memory Design
 
@@ -59,7 +59,7 @@ MIT License — see [LICENSE](LICENSE) for details.
 - 待機画面はクリック（または `Enter` / `Space`）1回で元の動画に復帰します。
   - **元の動画に戻る**：`t` パラメータを外して開くため、スマホ側で進めた最新の視聴位置から再開しやすくなります。
   - **停止した位置 (MM:SS) から開く**：PC側で一時停止した時点の秒数から開きます。
-- 拡張機能アイコンのポップアップから、機能のON/OFFと待機時間（`0.5`〜`120`分）を変更できます。
+- 拡張機能アイコンのポップアップから、機能のON/OFF、待機時間（`0.5`〜`120`分）、表示言語（`自動` / `日本語` / `English`）を変更できます。
 
 ### 省メモリ・低負荷のための設計
 

@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "TubeNap4YT",
   "version": "1.0.0",
-  "description": "YouTube動画が一時停止のまま一定時間経過すると待機画面に切り替え、視聴セッションとメモリを解放します。",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "alarms",
     "storage"

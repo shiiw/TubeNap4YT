@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YouTube - アンロード済み</title>
+  <title>TubeNap4YT</title>
   <link rel="icon" href="icons/icon16.png">
   <style>
     :root {
@@ -130,14 +130,15 @@
 </head>
 <body>
   <main class="card" id="card">
-    <div class="badge">一時停止のためアンロード済み</div>
+    <div class="badge" id="status-badge">Unloaded while paused</div>
     <h1 id="video-title">YouTube</h1>
-    <p class="hint">画面をクリックするか、下のボタンで元の動画に戻ります。</p>
+    <p class="hint" id="hint-text">Click anywhere or press the button below to return to the video.</p>
     <div class="actions">
-      <button type="button" class="btn-primary" id="restore-btn">元の動画に戻る</button>
+      <button type="button" class="btn-primary" id="restore-btn">Return to video</button>
       <button type="button" class="btn-secondary hidden" id="resume-time-btn"></button>
     </div>
   </main>
+  <script src="i18n.js"></script>
   <script src="suspended.js"></script>
 </body>
 </html>
