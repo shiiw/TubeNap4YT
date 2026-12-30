@@ -32,6 +32,10 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
+chrome.runtime.onStartup.addListener(() => {
+  chrome.alarms.clearAll();
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message.type !== 'string') {
     return false;
@@ -91,6 +95,11 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   }
 
   try {
+    const tab = await chrome.tabs.get(tabId);
+    if (!tab || tab.discarded || tab.audible) {
+      return;
+    }
+
     const response = await chrome.tabs.sendMessage(tabId, {
       type: 'VERIFY_UNLOAD',
       delayMinutes
