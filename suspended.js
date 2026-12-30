@@ -2,6 +2,7 @@
   'use strict';
 
   const FALLBACK_URL = 'https://www.youtube.com/';
+  const i18n = window.TubeNapI18n;
 
   function parseSafeYouTubeUrl(rawUrl) {
     if (!rawUrl) {
@@ -36,7 +37,9 @@
 
   document.title = `💤 ${title}`;
 
+  const badgeEl = document.getElementById('status-badge');
   const titleEl = document.getElementById('video-title');
+  const hintEl = document.getElementById('hint-text');
   const restoreBtn = document.getElementById('restore-btn');
   const resumeTimeBtn = document.getElementById('resume-time-btn');
   const cardEl = document.getElementById('card');
@@ -45,6 +48,7 @@
 
   let cleanUrl = FALLBACK_URL;
   let resumeUrl = null;
+  let formattedResumeTime = null;
 
   if (parsedUrl) {
     const clean = new URL(parsedUrl.toString());
@@ -55,6 +59,18 @@
       const withTime = new URL(parsedUrl.toString());
       withTime.searchParams.set('t', `${seconds}s`);
       resumeUrl = withTime.toString();
+      formattedResumeTime = formatTime(seconds);
+    }
+  }
+
+  function applyLanguage(pref) {
+    const bundle = i18n.getBundle(pref);
+    document.documentElement.lang = bundle.lang;
+    badgeEl.textContent = bundle.t.suspendedBadge;
+    hintEl.textContent = bundle.t.suspendedHint;
+    restoreBtn.textContent = bundle.t.suspendedRestoreBtn;
+    if (resumeUrl && formattedResumeTime) {
+      resumeTimeBtn.textContent = bundle.t.suspendedResumeTimeBtn(formattedResumeTime);
     }
   }
 
@@ -68,7 +84,6 @@
   });
 
   if (resumeUrl) {
-    resumeTimeBtn.textContent = `停止した位置 (${formatTime(seconds)}) から開く`;
     resumeTimeBtn.classList.remove('hidden');
     resumeTimeBtn.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -96,4 +111,15 @@
       navigateTo(cleanUrl);
     }
   });
+
+  applyLanguage('auto');
+  i18n.loadLanguagePref().then(applyLanguage);
+
+  if (chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName === 'local' && changes.language) {
+        applyLanguage(changes.language.newValue);
+      }
+    });
+  }
 })();
